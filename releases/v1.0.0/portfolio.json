@@ -1,0 +1,134 @@
+{
+  "data": {
+    "name": "Kishore A",
+    "role": "Gameplay Programmer",
+    "intro": "I build Interactive systems and algorithm based systems with Unity and C#.",
+    "about": "I study Game Design and Development at ICAT Chennai.  I work with designers and artists as the team’s only programmer. In my smaller prototypes, I focus on one problem at a time, from finding a route through a grid to reflecting a beam across several mirrors.",
+    "email": "arulkishore008@gmail.com",
+    "github": "https://github.com/arulkishore008-rgb",
+    "projects": [
+      {
+        "id": "kill-dream",
+        "title": "Kill Dream",
+        "role": "Final-year team project · Sole programmer · In development",
+        "category": "3D",
+        "tags": "Unity, C#, NavMesh",
+        "summary": "A first-person immersive sim set in a rebel-held underground district.",
+        "description": "I’m building the player controller, enemy behaviours and equipment interactions. Guards use a NavMesh to patrol and pursue the player. On the player side, inventory and equipment systems connect items to actions such as throwing a grenade or applying a shock.",
+        "assets": [
+          {
+            "kind": "image",
+            "name": "WhatsApp Image 2026-11-27 at 8.53.02 PM.jpeg",
+            "caption": "",
+            "id": "a4af9aa1-b94b-4c9c-8e17-e4f0b8f36809",
+            "path": "media/a4af9aa1-b94b-4c9c-8e17-e4f0b8f36809.jpeg"
+          },
+          {
+            "kind": "image",
+            "name": "WhatsApp Image 2026-11-27 at 8.53.05 PM.jpeg",
+            "caption": "",
+            "id": "446122d5-d8d8-4086-a05c-99a360a779e8",
+            "path": "media/446122d5-d8d8-4086-a05c-99a360a779e8.jpeg"
+          },
+          {
+            "kind": "image",
+            "name": "WhatsApp Image 2026-11-27 at 9.04.16 PM.jpeg",
+            "caption": "",
+            "id": "e3205bb1-8b3c-40ba-9fb0-6c702ccdc7f6",
+            "path": "media/e3205bb1-8b3c-40ba-9fb0-6c702ccdc7f6.jpeg"
+          },
+          {
+            "kind": "video",
+            "name": "Player Movements and shooting .mp4",
+            "caption": "Player Movements and shooting",
+            "id": "8187e396-88e4-4815-9c1e-aaa8a708fa16",
+            "path": "media/8187e396-88e4-4815-9c1e-aaa8a708fa16.mp4"
+          },
+          {
+            "kind": "video",
+            "name": "Edited Barrel system.mp4",
+            "caption": "Barrel Leaking system and enemy interactions ",
+            "id": "f46f2617-d001-4cc9-9f5f-2d4ad8e0447b",
+            "path": "media/f46f2617-d001-4cc9-9f5f-2d4ad8e0447b.mp4"
+          }
+        ]
+      },
+      {
+        "id": "lamput",
+        "title": "Lamput",
+        "role": "Solo developer",
+        "category": "2D",
+        "tags": "Unity, C#, A*",
+        "summary": "A top-down stealth game with grid-based enemy navigation.",
+        "description": "I built Lamput as a solo project. I implemented A* pathfinding so enemies can find a route across a walkable grid around obstacles.",
+        "assets": [
+          {
+            "kind": "image",
+            "name": "Screenshot 2026-12-01 210627.png",
+            "caption": "Main Menu",
+            "id": "8e5057d4-8247-45f7-adf6-9016adb37f37",
+            "path": "media/8e5057d4-8247-45f7-adf6-9016adb37f37.png"
+          },
+          {
+            "kind": "video",
+            "name": "Video Project 9.mp4",
+            "caption": "Gameplay Video",
+            "id": "8c805aa5-dddc-47f0-bcee-aa674b4c640a",
+            "path": "media/8c805aa5-dddc-47f0-bcee-aa674b4c640a.mp4"
+          }
+        ]
+      },
+      {
+        "id": "where-light-leads",
+        "title": "Where Light Leads",
+        "role": "BYOG game jam · Gameplay programmer",
+        "category": "2D",
+        "tags": "Unity, C#, Raycasting",
+        "summary": "A stealth puzzle where rotating a mirror redraws the path of a light beam.",
+        "description": "Working on a 2D Topdown movements with Limited light resource and refill management and puzzle solving mechanism ",
+        "assets": [
+          {
+            "kind": "video",
+            "name": "Screen Recording 2026-12-01 172844.mp4",
+            "caption": "Gameplay Video 1",
+            "id": "eaaa0678-fb8c-4af6-b910-4e207246f9d2",
+            "path": "media/eaaa0678-fb8c-4af6-b910-4e207246f9d2.mp4"
+          },
+          {
+            "kind": "video",
+            "name": "Screen Recording 2026-12-01 173051.mp4",
+            "caption": "Gameplay Video 2",
+            "id": "9d9fc886-ecf9-4158-a022-a895c39843ea",
+            "path": "media/9d9fc886-ecf9-4158-a022-a895c39843ea.mp4"
+          }
+        ]
+      },
+      {
+        "id": "connect-4",
+        "title": "Connect 4",
+        "role": "Solo programming prototype",
+        "category": "2D",
+        "tags": "Unity, C#, Grid logic",
+        "summary": "A two-player board game built around turn order and directional win checks.",
+        "description": "I track the board as a grid. Choosing a column places the active player’s piece in the lowest available cell. Horizontal, vertical and diagonal checks detect a sequence of four matching pieces.",
+        "assets": [
+          {
+            "kind": "image",
+            "name": "WhatsApp Image 2026-12-01 at 5.53.03 PM.jpeg",
+            "caption": "Menu Page",
+            "id": "0a47e65c-190c-472d-852b-af9fcb3102bb",
+            "path": "media/0a47e65c-190c-472d-852b-af9fcb3102bb.jpeg"
+          },
+          {
+            "kind": "video",
+            "name": "WhatsApp Video 2026-12-01 at 5.53.03 PM.mp4",
+            "caption": "Gameplay Video",
+            "id": "65ae5ae3-c3dd-4a79-b4d8-27094b09dacb",
+            "path": "media/65ae5ae3-c3dd-4a79-b4d8-27094b09dacb.mp4"
+          }
+        ]
+      }
+    ]
+  },
+  "canEdit": false
+}
