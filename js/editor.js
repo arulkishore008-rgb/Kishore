@@ -126,13 +126,18 @@
     data.projects.forEach(p => { if (!Array.isArray(p.assets)) p.assets = []; });
   }
 
+  const optionalProfileKeys = new Set(['phone', 'github', 'linkedin', 'itch']);
+
   const profileFields = [
     ['name', 'Name', 120],
     ['role', 'Professional title', 160],
     ['intro', 'Homepage introduction', 1200, true],
     ['about', 'About me', 8000, true],
     ['email', 'Contact email', 254],
-    ['github', 'GitHub profile URL (optional)', 500]
+    ['phone', 'Phone number (optional)', 40],
+    ['github', 'GitHub profile URL (optional)', 500],
+    ['linkedin', 'LinkedIn profile URL (optional)', 500],
+    ['itch', 'itch.io profile URL (optional)', 500]
   ];
 
   const projectFields = [
@@ -152,7 +157,8 @@
       if (multiline) input.rows = key === 'description' ? 6 : 3;
       input.value = obj[key] || '';
       input.maxLength = max;
-      input.required = key !== 'github';
+      input.required = !optionalProfileKeys.has(key);
+      if (key === 'phone') input.type = 'tel';
       if (key === 'email') input.type = 'email';
       input.oninput = () => {
         obj[key] = input.value;

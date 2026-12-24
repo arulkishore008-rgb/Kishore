@@ -11,6 +11,132 @@
       return null;
     }
   };
+  const normalizeExternalUrl = url => {
+    const trimmed = (url || '').trim();
+    if (!trimmed) return '';
+    return /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+  };
+  const mountContactDrawer = data => {
+    const email = (data.email || '').trim();
+    const phone = (data.phone || '').trim();
+    const socials = [
+      ['LinkedIn', normalizeExternalUrl(data.linkedin)],
+      ['GitHub', normalizeExternalUrl(data.github)],
+      ['itch.io', normalizeExternalUrl(data.itch)]
+    ].filter(([, href]) => !!href);
+    if (!email && !phone && !socials.length) return;
+    if (document.getElementById('floating-contact-drawer')) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .fc-drawer{position:fixed;left:0;top:50%;transform:translate3d(calc(-100% + 40px),-50%,0);z-index:9999;display:flex;align-items:flex-start;font-family:Inter,system-ui,-apple-system,sans-serif;transition:transform .28s cubic-bezier(.22,1,.36,1);pointer-events:none}
+      .fc-drawer.is-open{transform:translate3d(0,-50%,0)}
+      .fc-panel{width:272px;max-width:calc(100vw - 52px);background:rgba(16,20,20,.96);backdrop-filter:blur(12px);border:1px solid rgba(195,242,107,.22);border-left:none;border-radius:0 0 12px 0;padding:18px;box-shadow:0 14px 36px rgba(0,0,0,.48);color:#f2f6f2;pointer-events:auto}
+      .fc-title{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c3f26b}
+      .fc-card{display:block;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:12px 13px;margin-bottom:10px;background:rgba(255,255,255,.025);text-decoration:none;color:inherit;transition:border-color .18s ease,background .18s ease}
+      .fc-card:hover{border-color:rgba(195,242,107,.55);background:rgba(195,242,107,.06)}
+      .fc-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9aa89c;margin-bottom:5px}
+      .fc-value{display:block;font-size:14px;font-weight:700;color:#f5f8f5;overflow-wrap:anywhere;line-height:1.35}
+      .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+      .fc-btn{display:flex;align-items:center;justify-content:center;padding:11px 10px;border:1px solid rgba(255,255,255,.13);border-radius:6px;background:rgba(255,255,255,.025);color:#d7e2d8;font-size:13px;font-weight:600;text-decoration:none;transition:border-color .18s ease,color .18s ease,background .18s ease}
+      .fc-btn:hover{border-color:#c3f26b;color:#c3f26b;background:rgba(195,242,107,.07)}
+      .fc-tab{width:40px;padding:14px 0;background:rgba(16,20,20,.96);backdrop-filter:blur(12px);border:1px solid rgba(195,242,107,.28);border-left:none;border-radius:0 10px 10px 0;color:#f2f6f2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:6px 8px 24px rgba(0,0,0,.38);pointer-events:auto;transition:border-color .18s ease,background .18s ease}
+      .fc-tab:hover{border-color:#c3f26b;background:rgba(24,31,28,.98)}
+      .fc-arrow{font-size:15px;line-height:1;color:#c3f26b;font-weight:700;transition:transform .22s ease}
+      .fc-drawer.is-open .fc-arrow{transform:rotate(180deg)}
+      .fc-tab-text{writing-mode:vertical-rl;text-orientation:mixed;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e6eee6}
+      @media(max-width:600px){.fc-drawer{top:auto;bottom:20px;transform:translate3d(calc(-100% + 38px),0,0)}.fc-drawer.is-open{transform:translate3d(0,0,0)}.fc-tab{width:38px;padding:12px 0}}
+    `;
+    document.head.append(style);
+
+    const drawer = document.createElement('aside');
+    drawer.id = 'floating-contact-drawer';
+    drawer.className = 'fc-drawer';
+    drawer.setAttribute('aria-label', 'Contact details');
+
+    const panel = document.createElement('div');
+    panel.className = 'fc-panel';
+
+    const title = document.createElement('div');
+    title.className = 'fc-title';
+    title.textContent = 'Contact';
+    panel.append(title);
+
+    if (email) {
+      const card = document.createElement('a');
+      card.className = 'fc-card';
+      card.href = 'mailto:' + email;
+      const lbl = document.createElement('span');
+      lbl.className = 'fc-label';
+      lbl.textContent = 'Email';
+      const val = document.createElement('span');
+      val.className = 'fc-value';
+      val.textContent = email;
+      card.append(lbl, val);
+      panel.append(card);
+    }
+
+    if (phone) {
+      const card = document.createElement('a');
+      card.className = 'fc-card';
+      card.href = 'tel:' + phone.replace(/[^+\d]/g, '');
+      const lbl = document.createElement('span');
+      lbl.className = 'fc-label';
+      lbl.textContent = 'Phone';
+      const val = document.createElement('span');
+      val.className = 'fc-value';
+      val.textContent = phone;
+      card.append(lbl, val);
+      panel.append(card);
+    }
+
+    if (socials.length) {
+      const grid = document.createElement('div');
+      grid.className = 'fc-grid';
+      for (const [label, href] of socials) {
+        const a = document.createElement('a');
+        a.className = 'fc-btn';
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = label;
+        grid.append(a);
+      }
+      panel.append(grid);
+    }
+
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'fc-tab';
+    tab.setAttribute('aria-expanded', 'false');
+    tab.setAttribute('aria-label', 'Toggle contact details');
+
+    const arrow = document.createElement('span');
+    arrow.className = 'fc-arrow';
+    arrow.textContent = '›';
+
+    const tabText = document.createElement('span');
+    tabText.className = 'fc-tab-text';
+    tabText.textContent = 'Contact';
+
+    tab.append(arrow, tabText);
+    drawer.append(panel, tab);
+    document.body.append(drawer);
+
+    const setOpen = open => {
+      drawer.classList.toggle('is-open', open);
+      tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    tab.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
+    document.addEventListener('click', e => {
+      if (drawer.classList.contains('is-open') && !drawer.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
+    });
+  };
+
   try {
     const response = await fetch('portfolio.json?v=' + Date.now(), { cache: 'no-store' });
     if (!response.ok) throw Error();
@@ -32,10 +158,12 @@
       link('About', 'index.html#about', { newTab: false }),
       link('Contact', 'index.html#contact', { newTab: false })
     ];
-    C.navigation.socials.items = data.github ? [link('GitHub', data.github)] : [];
+    C.navigation.socials.items = data.github ? [link('GitHub', normalizeExternalUrl(data.github))] : [];
     C.navigation.socials.enabled = !!data.github;
     C.footer.links.items = [link('Email me', 'mailto:' + data.email, { newTab: false })];
-    if (data.github) C.footer.links.items.push(link('GitHub', data.github));
+    if (data.github) C.footer.links.items.push(link('GitHub', normalizeExternalUrl(data.github)));
+    if (data.linkedin) C.footer.links.items.push(link('LinkedIn', normalizeExternalUrl(data.linkedin)));
+    if (data.itch) C.footer.links.items.push(link('itch.io', normalizeExternalUrl(data.itch)));
     if (hasOwnerToken) C.footer.links.items.push(link('Edit portfolio', 'editor.html', { newTab: false }));
     C.footer.name.value = data.name;
     C.footer.note.value = data.role;
@@ -119,6 +247,7 @@
         };
       }
     }
+    mountContactDrawer(data);
     const script = document.createElement('script');
     script.src = 'js/app.js';
     document.body.append(script);
