@@ -14,11 +14,40 @@
       "tags": "Unity, C#, NavMesh",
       "summary": "A first-person immersive sim set in a rebel-held underground district.",
       "description": "I’m building the player controller, enemy behaviours and equipment interactions. Guards use a NavMesh to patrol and pursue the player. On the player side, inventory and equipment systems connect items to actions such as throwing a grenade or applying a shock.",
-      "assets": []
+      "assets": [
+        {
+          "id": "0b5eb243-d986-477a-8a1b-c9640203c4b4",
+          "kind": "image",
+          "name": "World Building Process .jpeg",
+          "path": "media/0b5eb243-d986-477a-8a1b-c9640203c4b4.jpeg",
+          "caption": "World Building Process"
+        },
+        {
+          "id": "e9612995-0b1e-4995-b091-f2af81fcff26",
+          "kind": "image",
+          "name": "Underground City setup.jpeg",
+          "path": "media/e9612995-0b1e-4995-b091-f2af81fcff26.jpeg",
+          "caption": "Underground City Setup"
+        },
+        {
+          "id": "070ce535-e3f4-41eb-8554-8cb46f52fb94",
+          "kind": "image",
+          "name": "market district.jpeg",
+          "path": "media/070ce535-e3f4-41eb-8554-8cb46f52fb94.jpeg",
+          "caption": "Market District"
+        },
+        {
+          "id": "daee4a62-7d35-498a-ab62-3383e44648b8",
+          "kind": "youtube",
+          "name": "Gameplay Overview",
+          "url": "https://youtu.be/p5BHnR1ZA9M",
+          "caption": "Gameplay Overview"
+        }
+      ]
     },
     {
       "id": "lamput",
-      "title": "Lamput",
+      "title": "Lamput's flucth",
       "role": "Solo developer",
       "category": "2D",
       "tags": "Unity, C#, A*",
