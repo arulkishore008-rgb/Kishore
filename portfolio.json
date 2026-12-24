@@ -1,5 +1,5 @@
 {
-  "name": "Kishore A.",
+  "name": "Kishore A",
   "role": "Gameplay Programmer",
   "intro": "I build stealth, movement and puzzle systems in Unity and C#.",
   "about": "I study Game Design and Development at ICAT Chennai. On Kill Dream, I work with designers and artists as the team’s only programmer. In my smaller prototypes, I focus on one problem at a time, from finding a route through a grid to reflecting a beam across several mirrors.",
@@ -12,8 +12,8 @@
       "role": "Final-year team project · Sole programmer · In development",
       "category": "3D",
       "tags": "Unity, C#, NavMesh",
-      "summary": "A first-person immersive sim set in a rebel-held underground district.",
-      "description": "I’m building the player controller, enemy behaviours and equipment interactions. Guards use a NavMesh to patrol and pursue the player. On the player side, inventory and equipment systems connect items to actions such as throwing a grenade or applying a shock.",
+      "summary": "Kill Dream is a first-person immersive sim set in a dystopian futuristic environment where players explore an abandoned underground district controlled by rebels. The game focuses on player freedom, stealth, combat, and environmental interaction, allowing players to approach challenges using different strategies. With mechanics such as hacking, takedowns, grappling, and environmental manipulation, players can use the surroundings to their advantage and overcome threats.",
+      "description": "Kill Dream was developed using Unity HDRP and C#, implementing core systems such as first-person movement, enemy AI, stealth mechanics, combat, hacking, grappling hooks, and environmental interactions. The project also involves physics-based interactions, animation controllers, ragdoll systems, particle effects, and post-processing to create an immersive gameplay experience.",
       "assets": [
         {
           "id": "0b5eb243-d986-477a-8a1b-c9640203c4b4",
@@ -51,9 +51,38 @@
       "role": "Solo developer",
       "category": "2D",
       "tags": "Unity, C#, A*",
-      "summary": "A top-down stealth game with grid-based enemy navigation.",
-      "description": "I built Lamput as a solo project. I implemented A* pathfinding so enemies can find a route across a walkable grid around obstacles.",
-      "assets": []
+      "summary": "Lamput's Flucth is a 2D puzzle-platformer where players control a shape-shifting orange character navigating through challenging levels. The game combines platforming, puzzle-solving, and stealth mechanics, requiring players to overcome obstacles, avoid enemies, and use creative strategies to escape and progress through each level.",
+      "description": " I Implemented A* pathfinding so enemies can find a route across a walkable grid around obstacles.\nand just basic animation event to detect player attack on enemy ",
+      "assets": [
+        {
+          "id": "733fa93a-0364-43f4-934b-1ccdc9a75a87",
+          "kind": "image",
+          "name": "Screenshot 2026-12-24 225807.png",
+          "path": "media/733fa93a-0364-43f4-934b-1ccdc9a75a87.png",
+          "caption": "Menu Page "
+        },
+        {
+          "id": "291b3987-39b3-42ca-9932-03f745410f04",
+          "kind": "image",
+          "name": "Screenshot 2026-12-24 225852.png",
+          "path": "media/291b3987-39b3-42ca-9932-03f745410f04.png",
+          "caption": ""
+        },
+        {
+          "id": "1823d492-4a95-4145-bd1a-35c7ca871bac",
+          "kind": "image",
+          "name": "Screenshot 2026-12-24 230123.png",
+          "path": "media/1823d492-4a95-4145-bd1a-35c7ca871bac.png",
+          "caption": ""
+        },
+        {
+          "id": "c80ceb47-3b9b-41ae-a5dc-146533203c89",
+          "kind": "youtube",
+          "name": "YouTube Video",
+          "url": "https://youtu.be/BfsQvLHbsNM",
+          "caption": "Gameplay Vide"
+        }
+      ]
     },
     {
       "id": "where-light-leads",
@@ -61,9 +90,31 @@
       "role": "BYOG game jam · Gameplay programmer",
       "category": "2D",
       "tags": "Unity, C#, Raycasting",
-      "summary": "A stealth puzzle where rotating a mirror redraws the path of a light beam.",
-      "description": "I cast a ray to find the next mirror, use Vector2.Reflect with its surface normal to calculate the outgoing direction, and repeat for the next bounce. A LineRenderer connects the hit points so the player can see how a change to one mirror affects the whole puzzle.",
-      "assets": []
+      "summary": "Where Light Leads is a 2D top-down stealth and puzzle game set inside dark, ancient stone ruins. Guided only by the warm glow of a lantern, you uncover hidden rune clues, unlock sealed gates, and rotate mirrors to bend beams of light through the shadows—revealing the path forward one reflection at a time.",
+      "description": "I implemented the core gameplay systems in Unity using C#, centered on a real-time 2D raycast mirror system that detects reflective surfaces, calculates multi-bounce light paths, and dynamically redraws the beam with a LineRenderer as mirrors rotate. Alongside the light puzzle, I built the player-centered 2D lantern lighting and HUD indicator, modular pressure-plate and gate trigger interactions for level progression, and an interactive clue overlay for inspecting in-world runes.",
+      "assets": [
+        {
+          "id": "4fcafad7-a714-4598-8aeb-706ddc1b3ace",
+          "kind": "youtube",
+          "name": "YouTube Video",
+          "url": "https://youtu.be/0r2XFxWPC-o",
+          "caption": "Gameplay Showcase"
+        },
+        {
+          "id": "7a71516c-815e-4fbd-b2c5-dc90b627a8e1",
+          "kind": "image",
+          "name": "Screenshot 2026-12-02 001308.png",
+          "path": "media/7a71516c-815e-4fbd-b2c5-dc90b627a8e1.png",
+          "caption": "In-Game Screenshot"
+        },
+        {
+          "id": "d4e2bfea-cb5e-4364-b891-f4d45e74097a",
+          "kind": "image",
+          "name": "Screenshot 2026-12-02 001329.png",
+          "path": "media/d4e2bfea-cb5e-4364-b891-f4d45e74097a.png",
+          "caption": "Clues for the puzzle"
+        }
+      ]
     },
     {
       "id": "connect-4",
@@ -73,7 +124,36 @@
       "tags": "Unity, C#, Grid logic",
       "summary": "A two-player board game built around turn order and directional win checks.",
       "description": "I track the board as a grid. Choosing a column places the active player’s piece in the lowest available cell. Horizontal, vertical and diagonal checks detect a sequence of four matching pieces.",
-      "assets": []
+      "assets": [
+        {
+          "id": "c32e6ca3-ea8b-48ec-be20-e0ac48c94407",
+          "kind": "image",
+          "name": "Connect 4 video.jpeg",
+          "path": "media/c32e6ca3-ea8b-48ec-be20-e0ac48c94407.jpeg",
+          "caption": "Menu"
+        },
+        {
+          "id": "9ff467eb-af9f-4f5c-a910-516a19070777",
+          "kind": "image",
+          "name": "Screenshot 2026-12-24 235453.png",
+          "path": "media/9ff467eb-af9f-4f5c-a910-516a19070777.png",
+          "caption": "In-Game Screenshots"
+        },
+        {
+          "id": "44fbdff3-c2c7-4d5f-98a6-160f06448032",
+          "kind": "image",
+          "name": "Screenshot 2026-12-24 235510.png",
+          "path": "media/44fbdff3-c2c7-4d5f-98a6-160f06448032.png",
+          "caption": "In-Game Screenshots"
+        },
+        {
+          "id": "9ba0b719-97d5-4a91-82d4-304a2b879476",
+          "kind": "youtube",
+          "name": "YouTube Video",
+          "url": "https://youtu.be/cAA9Faanlp0",
+          "caption": "Gameplay Video"
+        }
+      ]
     }
   ]
 }
