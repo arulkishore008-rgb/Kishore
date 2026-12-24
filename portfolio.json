@@ -1,0 +1,50 @@
+{
+  "name": "Kishore A.",
+  "role": "Gameplay Programmer",
+  "intro": "I build stealth, movement and puzzle systems in Unity and C#.",
+  "about": "I study Game Design and Development at ICAT Chennai. On Kill Dream, I work with designers and artists as the team’s only programmer. In my smaller prototypes, I focus on one problem at a time, from finding a route through a grid to reflecting a beam across several mirrors.",
+  "email": "arulkishore008@gmail.com",
+  "github": "https://github.com/arulkishore008-rgb",
+  "projects": [
+    {
+      "id": "kill-dream",
+      "title": "Kill Dream",
+      "role": "Final-year team project · Sole programmer · In development",
+      "category": "3D",
+      "tags": "Unity, C#, NavMesh",
+      "summary": "A first-person immersive sim set in a rebel-held underground district.",
+      "description": "I’m building the player controller, enemy behaviours and equipment interactions. Guards use a NavMesh to patrol and pursue the player. On the player side, inventory and equipment systems connect items to actions such as throwing a grenade or applying a shock.",
+      "assets": []
+    },
+    {
+      "id": "lamput",
+      "title": "Lamput",
+      "role": "Solo developer",
+      "category": "2D",
+      "tags": "Unity, C#, A*",
+      "summary": "A top-down stealth game with grid-based enemy navigation.",
+      "description": "I built Lamput as a solo project. I implemented A* pathfinding so enemies can find a route across a walkable grid around obstacles.",
+      "assets": []
+    },
+    {
+      "id": "where-light-leads",
+      "title": "Where Light Leads",
+      "role": "BYOG game jam · Gameplay programmer",
+      "category": "2D",
+      "tags": "Unity, C#, Raycasting",
+      "summary": "A stealth puzzle where rotating a mirror redraws the path of a light beam.",
+      "description": "I cast a ray to find the next mirror, use Vector2.Reflect with its surface normal to calculate the outgoing direction, and repeat for the next bounce. A LineRenderer connects the hit points so the player can see how a change to one mirror affects the whole puzzle.",
+      "assets": []
+    },
+    {
+      "id": "connect-4",
+      "title": "Connect 4",
+      "role": "Solo programming prototype",
+      "category": "2D",
+      "tags": "Unity, C#, Grid logic",
+      "summary": "A two-player board game built around turn order and directional win checks.",
+      "description": "I track the board as a grid. Choosing a column places the active player’s piece in the lowest available cell. Horizontal, vertical and diagonal checks detect a sequence of four matching pieces.",
+      "assets": []
+    }
+  ]
+}

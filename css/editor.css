@@ -1,0 +1,257 @@
+.editor main {
+  max-width: 900px;
+  margin: auto;
+  padding: 36px clamp(18px, 5vw, 55px) 96px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.editor h1 {
+  font-size: clamp(2.1rem, 6vw, 3.8rem);
+  margin: 14px 0 10px;
+  letter-spacing: -0.04em;
+}
+
+.editor h2, .editor h3, .editor h4 {
+  margin: 1rem 0 0.5rem;
+}
+
+.editor a, .editor summary {
+  color: var(--accent);
+}
+
+.editor summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.editor details, .editor section {
+  background: #19201e;
+  border: 1px solid #354139;
+  border-radius: 10px;
+  padding: clamp(16px, 4vw, 28px);
+  margin: 1rem 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.editor label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.85rem 0;
+}
+
+.checkbox-row {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: auto !important;
+}
+
+.editor input, .editor textarea, .editor select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #526355;
+  border-radius: 6px;
+  background: #101614;
+  color: #f3f6ec;
+  font: inherit;
+}
+
+.editor textarea {
+  resize: vertical;
+}
+
+.editor button {
+  border-radius: 6px;
+  border: 1px solid #697767;
+  background: #222c28;
+  color: #f3f6ec;
+  padding: 9px 14px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.editor button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.editor button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary-btn {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #101414 !important;
+  font-weight: 700 !important;
+}
+
+.danger-btn {
+  border-color: #7c3b3b !important;
+  color: #ffb8b8 !important;
+}
+
+.danger-btn:hover:not(:disabled) {
+  background: #3a1d1d !important;
+  border-color: #d96666 !important;
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  position: sticky;
+  bottom: 0;
+  background: #101414f5;
+  border-top: 1px solid #2b362f;
+  padding: 14px 0;
+  z-index: 10;
+}
+
+.asset {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: start;
+  border: 1px solid #354139;
+  background: #131917;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .asset {
+    grid-template-columns: 1fr;
+  }
+}
+
+.asset-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0a0e0d;
+  border: 1px solid #2d3831;
+  display: grid;
+  place-items: center;
+}
+
+.asset-preview img, .asset-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.asset-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #1d281f;
+}
+
+.asset-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.asset-meta {
+  font-size: 0.82rem;
+  color: #93a396;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 1rem;
+}
+
+.upload-box {
+  background: #131917;
+  border: 1px dashed #4a5a4d;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0 !important;
+}
+
+.yt-adder {
+  margin-top: 1rem;
+  padding: 14px;
+  background: #131917;
+  border: 1px solid #354139;
+  border-radius: 8px;
+}
+
+.yt-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .yt-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor p {
+  color: #bac6ba;
+}
+
+.editor #status {
+  color: #dcecce;
+  min-height: 1.4em;
+}
+
+.editor input:focus, .editor textarea:focus, .editor select:focus {
+  outline: 2px solid var(--accent);
+}
